@@ -272,3 +272,16 @@ describe('segmentAinu', () => {
 		]);
 	});
 });
+
+describe('segmentKatakana', () => {
+	it('keeps combining voicing marks with the kana they modify', () => {
+		const input = 'イランカラㇷ゚テ、ハㇷ゚ カ\u3099';
+		expect(segmentKatakana(input)).toEqual([
+			{ index: 0, input, segment: 'イランカラㇷ゚テ', isWordLike: true },
+			{ index: 8, input, segment: '、', isWordLike: false },
+			{ index: 9, input, segment: 'ハㇷ゚', isWordLike: true },
+			{ index: 12, input, segment: ' ', isWordLike: false },
+			{ index: 13, input, segment: 'カ\u3099', isWordLike: true }
+		]);
+	});
+});
