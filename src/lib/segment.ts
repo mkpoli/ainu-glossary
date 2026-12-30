@@ -31,14 +31,14 @@ export function segmentAinu(text: string): Intl.SegmentData[] {
 export function segmentKatakana(text: string): Intl.SegmentData[] {
 	let length = 0;
 	return text
-		.split(/([\p{Script=Katakana}]+|[\p{P}\p{S}]+|[\p{L}\p{M}\p{N}]+)/u)
+		.split(/((?:\p{Script=Katakana}[\u3099\u309A]?)+|[\p{P}\p{S}]+|[\p{L}\p{M}\p{N}]+)/u)
 		.filter(Boolean)
 		.map((segment) => {
 			const result = {
 				index: length,
 				input: text,
 				segment,
-				isWordLike: Boolean(segment.match(/^[\p{Script=Katakana}]+$/u))
+				isWordLike: Boolean(segment.match(/^(?:\p{Script=Katakana}[\u3099\u309A]?)+$/u))
 			} as Intl.SegmentData;
 			length += segment.length;
 			return result;
